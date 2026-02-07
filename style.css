@@ -1,0 +1,1055 @@
+@charset "UTF-8";
+
+/*　基本
+*******************************/
+
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
+:root {
+    /* デバイスサイズによる画面幅の設定 */
+    --inner-size: clamp();
+    /* デバイスサイズによるセクション上下のpaddingの設定 */
+    --inner-padding-size: clamp();
+    /* 画面幅によるメインテキストのフォントサイズ設定 */
+    --textfontsize: clamp(1rem, 0.9583rem + 0.2222vw, 1.125rem);
+    /* セクションタイトル（日本語）のフォントサイズ設定 */
+    --sectitlesize-ja: clamp(1.875rem, 1.6667rem + 1.1111vw, 2.5rem);
+    /* 出演依頼のテキストフォントサイズ設定 */
+    --requestfontsize: clamp(1.25rem, 1.1667rem + 0.4444vw, 1.5rem);
+    /* セクションタイトル（英語）のフォント設定 */
+    --sectitle-en: "Elms Sans", sans-serif;
+    /* セクションタイトル（日本語）のフォント設定 */
+    --sectitle-ja: "Kosugi Maru", sans-serif;
+    /* 日時（テキスト数字部分）のフォント設定 */
+    --text-num: "Roboto", "Noto Sans JP", sans-serif;
+    /* ロゴカラー */
+    --rogo-color: #5e59e6
+}
+
+
+html {
+    font-size: 100%;
+}
+
+body {
+	margin: 0;
+    padding: 0;
+	background-color: #F1F2F4;
+	color: #161320;
+	font-family: "Noto Sans JP", sans-serif;
+    font-size: var(--textfontsize);
+}
+
+img {
+	/*display: block;*/
+	vertical-align: bottom;
+	max-width: 100%;
+	height: auto;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+	text-decoration: none;
+	color: inherit;
+}
+
+
+/*　共通
+*******************************/
+/* 共通の画面幅 */
+.c-container {
+    /* max-width: var(--inner-size); */
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/*下から上へフェードイン（各セクション）*/
+ .fadein {
+    opacity: 0;
+    transform: translateY(100px);
+    transition: all 1.5s;
+}
+
+.fadein.inview {
+    opacity: 1;
+    transform: translateY(0);
+} 
+
+/* リンクボタン */
+.c-btn {
+    --w-size:200px;
+    /* ボタン、テキスト色まだ未確定 */
+    --bg-color:#FDAA70;
+    --f-color:#161320;;
+    display: block;
+    width: var(--w-size);
+    padding: 0.8em 0;
+    border-radius: 50px;
+    background-color: var(--bg-color);
+    text-align: center;
+    transition: 0.5s;
+}
+
+
+/* icon付ボタン */
+.c-icon-btn{
+    --w-size: 260px;
+    /* ボタン、テキスト色まだ未確定 */
+    --bg-color: #98F6BF;
+    --f-color:;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: var(--w-size);
+    padding: 0.3em 0;
+    border-radius: 50px;
+    background: var(--bg-color);
+    font-size: 20px;
+    color: var();
+    transition: 0.5s;
+}
+
+.c-icon-btn::after {
+    --icon-size: 48px;
+    content: '';
+    display: inline-block;
+    background-image: url(./image/icon_fb.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    margin-left: 8px;
+}
+
+.c-icon-btn:hover {
+    /* ホバー色まだ未確定 */
+    background: #5e59e6;
+}
+
+
+.btn-m-toggle {
+  display: inline-block;
+  width: 160px;
+  padding: 10px 0;
+  text-align: center;
+  border: 2px solid #ef99a9;
+  border-radius: 50vh;
+  background: #F1F2F4;
+  color: #333;
+  font-size: 14px;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn-m-toggle:hover {
+  background: #ef99a9;
+  color: #F1F2F4;
+  transform: translateY(-2px);
+}
+
+
+/*セクションタイトル*/
+.c-sectiontitle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 300px;
+    height: 156px;
+    font-family: var(--sectitle-ja);
+    font-size: var(--sectitlesize-ja);
+    font-weight: 400;
+}
+
+.c-sectiontitle:before {
+    content:'';
+    display: block;
+    width: 300px;
+    height: 3px;
+    background: #EF99A9;
+    margin-top: 0.3em;
+    order: 2;
+}
+
+.c-sectiontitle:after {
+    content:attr(data-title);
+    margin-top: 0.3em;
+    font-family: var(--sectitle-en);
+    font-size: 20px;
+    font-weight: 400;
+    color: #888;
+    order: 3;
+}
+
+/* パララックス共通部分 */
+.parallax-box {
+  width: 100%;
+  height: 400px;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* ライブ情報項目 */
+.c-bg {
+    width: 75px;
+    padding: 0.3em;
+    /* 背景色はまだ未確定 */
+    background-color: #908CFF;
+    border-radius: 8px;
+    color: #F1F2F4;
+}
+
+/* メンバー紹介　メンバー写真 */
+.member-img img {
+    /*写真サイズは、デバイス幅によって変動させたい*/
+    aspect-ratio: 4 / 3;
+    width: 390px;
+    height: 550px;
+    object-fit: cover;
+    border-top-left-radius: 50vh;
+    border-top-right-radius: 50vh;
+    background: pink;
+    box-shadow: 2px 2px 5px #60DFD3;
+}
+
+/*SNSアイコンサイズ設定*/
+.fb img {
+    aspect-ratio: 1 / 1;
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
+
+.ig img {
+    aspect-ratio: 1 / 1;
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+}
+
+.x-twi img {
+    aspect-ratio: 1 / 1;
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+}
+
+/*活動履歴リスト　年度デザイン*/
+.history-year {
+    position: relative;
+    font-size: 24px;
+    color: blue;
+    padding: 16px 0 16px 60px;
+    border-bottom: 1px solid blue;
+}
+
+.history-year::before {
+    content: '';
+    width: 30px;
+    height: 30px;
+    background-color: aqua;
+    border:1px solid #fff;
+    rotate: 45deg;
+    position: absolute;
+    top: 8px;
+    left: 8px;
+}
+
+.history-year::after {
+    content: '';
+    width: 30px;
+    height: 30px;
+    background-color: lightgreen;
+    border:1px solid #fff;
+    rotate: 45deg;
+    position: absolute;
+    top: 30px;
+    left: 16px;
+}
+
+
+
+
+/*　ヘッダー
+*******************************/
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.header-logo {
+    /* 未設定 */
+    aspect-ratio: 1332 / 196;
+    width: calc(1332px * 0.3);
+    height: calc(196px * 0.3);
+}
+
+.menu-list {
+    /* 文字サイズとgapの設定・・・未確定 */
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.menu-list li > a {
+    padding-bottom: 5px;
+    background-image: linear-gradient(#5e59e6, #5e59e6);
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    background-size: 0 1px;
+    transition: background-size 0.3s;
+}
+
+.menu-list li > a:hover {
+    background-position: bottom center;
+    background-size: 100% 1px;
+}
+
+.navi {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/*　メインビジュアル
+*******************************/
+.mainvisual {
+    width: 100%;
+    height: 700px;
+    display: flex;
+    flex-direction: row;
+    padding: 20px 0;
+    position: relative;
+}
+
+
+.mv-area-img img {
+    aspect-ratio: 960 / 596;
+    width: calc(960px * 1.3);
+    height: calc(596px * 1.3);
+    object-fit: cover;
+    object-position: center bottom;
+    border-radius: 0 0 60px 0;
+}
+
+.mv-area-img li {
+    width: 100%;
+    position: absolute;
+    right: 0;
+    opacity: 0;
+    animation: fade 15s infinite;
+}
+
+.mv-area-img li:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.mv-area-img li:nth-child(2) {
+    animation-delay: 5s;
+}
+
+.mv-area-img li:nth-child(3) {
+    animation-delay: 10s;
+}
+
+@keyframes fade {
+    0% {
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    30% {
+        opacity: 1;
+    }
+    45% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/*KOBE TRIOプロフィール*/
+.mv-kobetrio {
+    width: 40%;
+    padding: 30px; 
+    background-color: rgba(241, 242, 244, 0.75);
+    /* border-radius: 30px; */
+    position: absolute;
+    top: 30%;
+    left: 55%;
+    z-index: 10;
+}
+
+.profile {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+}
+
+.name {
+    /*デバイス幅に合わせてsizeを変更したい*/
+    font-size: 72px;
+    line-height: 1;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #908CFF;
+}
+
+.trio-profile {
+    /*デバイス幅に合わせてwidthを変更したい*/
+    width: 100%;
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+
+
+
+/*　お知らせ
+*******************************/
+.news-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* paddingは、デバイス幅によって変動させたい */
+    padding: 100px 0;
+    /* padding: var(--inner-padding-size); */
+    margin-top: 80px;
+}
+
+.news-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.c-sectiontitle.-news {
+    background-image: url(./image/section_title_back_01.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgba(241, 242, 244, 0.2);
+    background-blend-mode: lighten;
+}
+
+.news-area {
+    /* デバイス幅によって変動させたい */
+    max-width: 60%;
+}
+
+.news-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.news-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    /* ラインの色と太さは、未確定 */
+    border-bottom: 2px solid #98F6BF;
+    padding:16px;
+}
+
+.news-item time {
+    color: #76759b;
+    font-size: 0.95rem;
+}
+
+.news-item p {
+    text-align: justify;
+}
+
+/*　パララックス　イメージ　１
+*******************************/
+.parallax-box.-img01 {
+      background-image: url("./image/parallax-img01.jpg");
+      opacity: 0.5;
+}
+
+/*　ライブ情報
+*******************************/
+
+.liveinfo-inner {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    padding: 100px 0;
+}
+
+.c-sectiontitle.-live {
+    background-image: url(./image/section_title_back_02.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgba(241, 242, 244, 0.2);
+    background-blend-mode: lighten;
+}
+
+.live-title {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.live-item {
+    display: flex;
+    gap: 16px;
+}
+
+.live-desc {
+    display: flex;
+    flex-direction: column;
+}
+
+.live-desc table {
+    width: 300px;
+    margin-top: 20px;
+    border-spacing: 20px 10px;
+}
+
+.live-year {
+    font-family: var(--text-num);
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.date {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 2px solid #EF99A9;
+}
+
+.live-mmdd {
+    font-family: var(--text-num);
+    font-size: 4rem;
+    font-weight: 700;
+}
+
+.sun {
+    padding: 0.5em 0.75em;
+    background-color: #EF99A9;
+    border-radius: 50vh;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.live-name {
+    font-size: 1.5rem;
+    text-align: left;
+}
+
+
+/*　パララックス　イメージ　２
+*******************************/
+.parallax-box.-img02 {
+      background-image: url("./image/parallax-img02.jpg");
+      opacity: 0.5;
+}
+
+/*　メンバー紹介
+*******************************/
+/* エリア　１ */
+.c-sectiontitle.-member {
+    background-image: url(./image/section_title_back_03.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgba(241, 242, 244, 0.2);
+    background-blend-mode: lighten;
+}
+
+.member-inner01 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 120px 0;
+}
+
+.history-title-area {
+    display: flex;
+    gap: 20px;
+    justify-content: flex-start;
+    position: relative;
+    width: 60%;
+}
+
+.history-img01 img{
+    aspect-ratio: 4 / 3;
+    width: 350px;
+    height: auto;
+    rotate: 5deg;
+}
+
+.history-img01::after {
+    content:'';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 350px;
+    height: 263px;
+    border: 2px solid #FDAA70;
+    rotate: -4deg;
+    z-index: -5;
+}
+
+.history-img02 img{
+    aspect-ratio: 4 / 3;
+    width: 350px;
+    height: auto;
+    rotate: -7deg;
+    position: absolute;
+    top: 40px;
+    left: 350px;
+    z-index: 20;
+}
+
+.history-img02::after {
+    content:'';
+    position: absolute;
+    top: 40px;
+    left: 350px;
+    width: 350px;
+    height: 263px;
+    border: 2px solid #FDAA70;
+    rotate: 7deg;
+    z-index: 10;
+}
+
+
+
+/* エリア　２ */
+/* .member-inner02 {
+    border: 1px dotted skyblue;
+} */
+
+
+/*写真とプロフィールを横並び*/
+.member-profile-container {
+    display: flex;
+    gap: 35px;
+    padding: 50px 0 100px;
+}
+
+/*2番目の要素を逆にする*/
+.member-profile-container:nth-child(2n) {
+    flex-direction: row-reverse;
+}
+
+/*プロフィール文章エリア部分を縦並び*/
+.member-profile-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 630px;
+}
+
+/*プロフィール：名前と楽器名部分*/
+.member-profile {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 50px 0 0;
+
+}
+
+.member-profile.-tb {
+    border-bottom: 3px solid #60DFD3;
+}
+
+.member-profile p {
+    /* デバイス幅によって変動させたい */
+    font-size: 24px;
+}
+
+.member-name {
+    /* デバイス幅によって変動させたい */
+    font-size: 40px;
+    letter-spacing: 0.2em;
+}
+
+.member-name::after {
+    content: attr(data-name);
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: normal;
+}
+
+.member-profile-text p {
+    /* デバイス幅によって変動させたい */
+    font-size: 18px;
+    line-height: 2.0;
+    text-align: justify;
+}
+
+.member-sns ul {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+
+/*　出演依頼
+*******************************/
+.request-container {
+    background-image: url(./image/back_img_02.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center 70%;
+    /* 透過率あげると全部薄くなっちゃう・・・背景画像だけしたい */
+    opacity: 0.8;
+    /* paddingは、デバイス幅によって変動させたい */
+    padding: 130px 0;
+    /* padding: var(); */
+}
+
+.request-inner {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.c-sectiontitle.-request {
+    color: #F1F2F4;
+    background-image: url(./image/section_title_back_04.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    /*background-color: rgba(0, 0, 0, 0.1);*/
+    background-blend-mode: lighten;
+}
+
+.request-text {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    /* widthは、デバイス幅によって変動させたい */
+    width: 800px;
+    /* width: var(); */
+    /* paddingは、デバイス幅によって変動させたい */
+    padding: 60px 90px;
+    /* padding: var(); */
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+}
+
+.request-text p {
+    /* font-sizeは、デバイス幅によって変動させたい */
+    font-size: 24px;
+    /* font-size: var(); */
+    font-weight: 700;
+    color: #F1F2F4;
+    /* line-heightは、デバイス幅によって変動させたい */
+    line-height: 1.8;
+    /* line-height: var(); */
+    text-align: justify;
+}
+
+/*　活動履歴
+*******************************/
+.history-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+    padding: 100px 20px;
+    margin-left: calc((100vw - 1440px)/2);
+}
+
+
+.c-sectiontitle.-history {
+    background-image: url(./image/section_title_back_05.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgba(241, 242, 244, 0.2);
+    background-blend-mode: lighten;
+}
+
+.history-inner01 {
+    padding: 100px 20px;
+    display: flex;
+    gap: 60px;
+}
+
+.history-slider-area {
+    flex: 1;
+    overflow: hidden;
+    min-width: 0;
+}
+
+
+.slider-track {
+    display: flex;
+    animation: slideLoop 30s linear infinite;
+    gap: 20px;
+}
+
+.slider-track:hover {
+    animation-play-state: paused;
+}
+
+.slider-group {
+    display: flex;
+    gap: 20px;
+}
+
+
+/*活動履歴カード*/
+.history-card {
+    width: 360px;
+    height: 500px;
+    flex-shrink: 0;
+    background: white;
+    padding: 16px;
+    border-radius: 12px;
+    transition: 
+        transform .25s cubic-bezier(.2,1.5,.5,1),
+        box-shadow .25s ease;
+    border: 3px solid transparent;
+    will-change: transform;
+}
+
+.history-card:hover {
+    transform: translateY(-12px) scale(1.04);
+    box-shadow: 0 16px 28px rgba(0,0,0,0.18);
+    border-color: #EF99A9;
+}
+
+.history-card-img {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.history-card-img time {
+    padding: 0 8px;
+    font-size: 1.125rem;
+}
+
+.history-card-img img {
+    aspect-ratio: 448 / 336;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 16px;
+    transition: transform .35s ease;
+}
+
+.history-card-img img:hover {
+    transform: scale(1.08);
+}
+
+.history-card-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.history-card-item h3 {
+    font-weight: 400;
+    font-size: 18px;
+}
+
+.history-card-item p {
+    font-size: 16px;
+}
+
+/* 活動履歴スライダーアニメーション */
+@keyframes slideLoop {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+
+/*活動履歴一覧*/
+.history-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.year-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.year-card time {
+    font-family: var(--text-num);
+    color: #76759b;
+}
+.year-card p {
+    padding-left: 8px;
+}
+
+
+/* * {
+  outline: 1px solid red;
+} */
+
+
+
+
+
+
+/*　フッター
+*******************************/
+.footer-content {
+    background-color: #EF99A9;
+    width: 100%;
+    padding: 30px 0 50px;
+    margin-top: 80px;
+}
+
+.footer-area {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 80px;
+    padding: 30px;
+}
+
+.footer-logo {
+    /* 未設定 */
+    aspect-ratio: 1332 / 196;
+    width: calc(1332px * 0.2);
+    height: calc(196px * 0.2);
+}
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.footer-contact p {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.footer-contact img {
+    aspect-ratio: 1 / 1;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+.footer-content small {
+    display: block;
+    text-align: center;
+}
+
+
+/*　モバイル
+*******************************/
+@media all and (max-width: 768px) {
+
+   /* 共通
+    ******************************** */
+    /*セクションタイトル*/
+    .c-sectiontitle {
+       align-items: center;
+    }
+
+    .news-area {
+    /* widthは、デバイス幅によって変動させるので、不要になる */
+        max-width: 92%;
+    }
+
+    .news-item {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        /* widthは、デバイス幅によって変動させるので、不要になる */
+        width: 95%;
+        padding:16px;
+    } 
+
+    /* ヘッダー
+    ******************************** */
+
+   /* メインビジュアル
+    ******************************** */
+
+   /* プロフィール
+    ******************************** */
+
+   /* お知らせ
+    ******************************** */
+    .news-inner {
+        flex-direction: column;
+        padding: 80px 0;
+    }
+
+   /* イメージ　1
+    ******************************** */
+
+
+   /* ライブ情報
+    ******************************** */
+
+   /* イメージ　2
+    ******************************** */
+
+   /* メンバー紹介
+    ******************************** */
+
+   /* 出演依頼
+    ******************************** */
+    .request-container {
+        padding: 80px 0;
+    }
+
+    .request-inner {
+        flex-direction: column;
+    }
+
+    .c-sectiontitle.-request {
+        align-items: center;
+        color: #F1F2F4;
+    }
+
+    .request-text {
+    width: 92%;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.request-text p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+
+   /* 活動履歴
+    ******************************** */
+
+   /* フッター
+    ******************************** */
+
+
+
+
+}
